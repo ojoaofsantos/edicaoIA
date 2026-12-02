@@ -1,0 +1,15 @@
+bruto/*
+!bruto/.gitkeep
+trabalho/*
+!trabalho/.gitkeep
+final/*
+!final/.gitkeep
+node_modules/
+__pycache__/
+.env
+.claude/skills/*
+!.claude/skills/transcricao/
+!.claude/skills/plano-de-edicao/
+!.claude/skills/edicao-no-estilo/
+Thumbs.db
+desktop.ini

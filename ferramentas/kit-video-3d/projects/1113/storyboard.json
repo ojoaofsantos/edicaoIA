@@ -1,0 +1,2123 @@
+{
+  "versao": 1,
+  "titulo": "1113",
+  "duracao": 30,
+  "formato": {
+    "largura": 720,
+    "altura": 1280,
+    "fps": 24
+  },
+  "qualidade": "basica",
+  "legendas": {
+    "ativo": false
+  },
+  "ambiente": {
+    "fundo": "campo",
+    "horario": "nublado",
+    "chao": "grama"
+  },
+  "cenas": [
+    {
+      "inicio": 0,
+      "fim": 4.2,
+      "objetos": [
+        {
+          "id": "mesa",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              2,
+              0.12,
+              1
+            ],
+            "cor": "#4c6958",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.850.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.850.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "ficha0",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.11,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 0,
+              "ate": 1.0,
+              "para": [
+                -0.585,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha1",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1300000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 0,
+              "ate": 1.17,
+              "para": [
+                -0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha2",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1500000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 0,
+              "ate": 1.34,
+              "para": [
+                0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha3",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1700000000000002,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 0,
+              "ate": 1.51,
+              "para": [
+                0.585,
+                0.12
+              ]
+            }
+          ]
+        }
+      ],
+      "personagens": [
+        {
+          "id": "luan",
+          "preset": "homem",
+          "pos": [
+            -0.8,
+            0,
+            -0.75
+          ],
+          "acoes": [
+            {
+              "clip": "point",
+              "de": 0,
+              "ate": 4.2
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "tipo": "enquadrar",
+        "alvo": "mesa",
+        "plano": "geral",
+        "angulo": 18,
+        "elevacao": 21,
+        "deriva": -12
+      }
+    },
+    {
+      "inicio": 4.2,
+      "fim": 7.8,
+      "objetos": [
+        {
+          "id": "mesa",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              2,
+              0.12,
+              1
+            ],
+            "cor": "#4c6958",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.850.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.850.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "ficha0",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.11,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 4.2,
+              "ate": 5.2,
+              "para": [
+                -0.585,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha1",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1300000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 4.2,
+              "ate": 5.37,
+              "para": [
+                -0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha2",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1500000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 4.2,
+              "ate": 5.54,
+              "para": [
+                0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha3",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1700000000000002,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 4.2,
+              "ate": 5.71,
+              "para": [
+                0.585,
+                0.12
+              ]
+            }
+          ]
+        }
+      ],
+      "personagens": [
+        {
+          "id": "luan",
+          "preset": "homem",
+          "pos": [
+            -0.8,
+            0,
+            -0.75
+          ],
+          "acoes": [
+            {
+              "clip": "point",
+              "de": 4.2,
+              "ate": 7.8
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "tipo": "enquadrar",
+        "alvo": "mesa",
+        "plano": "medio",
+        "angulo": 18,
+        "elevacao": 21,
+        "deriva": -12
+      }
+    },
+    {
+      "inicio": 7.8,
+      "fim": 10.8,
+      "objetos": [
+        {
+          "id": "mesa",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              2,
+              0.12,
+              1
+            ],
+            "cor": "#4c6958",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.850.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.850.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "ficha0",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.11,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 7.8,
+              "ate": 8.8,
+              "para": [
+                -0.585,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha1",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1300000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 7.8,
+              "ate": 8.97,
+              "para": [
+                -0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha2",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1500000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 7.8,
+              "ate": 9.14,
+              "para": [
+                0.195,
+                0.12
+              ]
+            }
+          ],
+          "anim": {
+            "gira": 45,
+            "oscila": {
+              "eixo": "y",
+              "amp": 0.24,
+              "freq": 0.17
+            }
+          }
+        },
+        {
+          "id": "ficha3",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1700000000000002,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 7.8,
+              "ate": 9.31,
+              "para": [
+                0.585,
+                0.12
+              ]
+            }
+          ]
+        }
+      ],
+      "personagens": [
+        {
+          "id": "luan",
+          "preset": "homem",
+          "pos": [
+            -0.8,
+            0,
+            -0.75
+          ],
+          "acoes": [
+            {
+              "clip": "look_around",
+              "de": 7.8,
+              "ate": 10.8
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "tipo": "enquadrar",
+        "alvo": "mesa",
+        "plano": "medio",
+        "angulo": 18,
+        "elevacao": 21,
+        "deriva": -12
+      }
+    },
+    {
+      "inicio": 10.8,
+      "fim": 15.7,
+      "objetos": [
+        {
+          "id": "mesa",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              2,
+              0.12,
+              1
+            ],
+            "cor": "#4c6958",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.850.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.850.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "ficha0",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.11,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 10.8,
+              "ate": 11.8,
+              "para": [
+                -0.585,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha1",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1300000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 10.8,
+              "ate": 11.97,
+              "para": [
+                -0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha2",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1500000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 10.8,
+              "ate": 12.14,
+              "para": [
+                0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha3",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1700000000000002,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 10.8,
+              "ate": 12.31,
+              "para": [
+                0.585,
+                0.12
+              ]
+            }
+          ]
+        }
+      ],
+      "personagens": [
+        {
+          "id": "luan",
+          "preset": "homem",
+          "pos": [
+            -0.8,
+            0,
+            -0.75
+          ],
+          "acoes": [
+            {
+              "clip": "point",
+              "de": 10.8,
+              "ate": 15.7
+            }
+          ]
+        },
+        {
+          "id": "instrutor",
+          "preset": "engenheiro",
+          "pos": [
+            1,
+            0,
+            -0.68
+          ],
+          "acoes": [
+            {
+              "clip": "point",
+              "de": 10.8,
+              "ate": 15.7
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "tipo": "enquadrar",
+        "alvo": "mesa",
+        "plano": "geral",
+        "angulo": 18,
+        "elevacao": 21,
+        "deriva": -12
+      }
+    },
+    {
+      "inicio": 15.7,
+      "fim": 18.7,
+      "objetos": [
+        {
+          "id": "mesa",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              2,
+              0.12,
+              1
+            ],
+            "cor": "#4c6958",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe-0.850.38",
+          "asset": "forma",
+          "pos": [
+            -0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.85-0.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            -0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "pe0.850.38",
+          "asset": "forma",
+          "pos": [
+            0.85,
+            0.5,
+            0.38
+          ],
+          "params": {
+            "tamanho": [
+              0.1,
+              1,
+              0.1
+            ],
+            "cor": "#31443a",
+            "apoiada": false
+          }
+        },
+        {
+          "id": "ficha0",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.11,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 15.7,
+              "ate": 16.7,
+              "para": [
+                -0.585,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha1",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1300000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 15.7,
+              "ate": 16.87,
+              "para": [
+                -0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha2",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1500000000000001,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 15.7,
+              "ate": 17.04,
+              "para": [
+                0.195,
+                0.12
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ficha3",
+          "asset": "forma",
+          "pos": [
+            0,
+            1.1700000000000002,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.53,
+              0.025,
+              0.34
+            ],
+            "cor": "#e9efd8",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 15.7,
+              "ate": 17.21,
+              "para": [
+                0.585,
+                0.12
+              ]
+            }
+          ]
+        }
+      ],
+      "personagens": [
+        {
+          "id": "luan",
+          "preset": "homem",
+          "pos": [
+            -0.8,
+            0,
+            -0.75
+          ],
+          "acoes": [
+            {
+              "clip": "point",
+              "de": 15.7,
+              "ate": 18.7
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "tipo": "enquadrar",
+        "alvo": "mesa",
+        "plano": "medio",
+        "angulo": 18,
+        "elevacao": 21,
+        "deriva": -12
+      }
+    },
+    {
+      "inicio": 18.7,
+      "fim": 22.5,
+      "objetos": [
+        {
+          "id": "drone",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.75,
+              0.34,
+              0.75
+            ],
+            "cor": "#edf0e2",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 18.7,
+              "ate": 22.5,
+              "para": [
+                2.8,
+                -1.4
+              ]
+            }
+          ],
+          "anim": {
+            "oscila": {
+              "eixo": "y",
+              "amp": 0.8,
+              "freq": 0.1
+            }
+          }
+        },
+        {
+          "id": "braco1",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              2,
+              0.09,
+              0.12
+            ],
+            "cor": "#333e3b",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 18.7,
+              "ate": 22.5,
+              "para": [
+                2.8,
+                -1.4
+              ]
+            }
+          ],
+          "anim": {
+            "oscila": {
+              "eixo": "y",
+              "amp": 0.8,
+              "freq": 0.1
+            }
+          }
+        },
+        {
+          "id": "braco2",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.12,
+              0.09,
+              2
+            ],
+            "cor": "#333e3b",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 18.7,
+              "ate": 22.5,
+              "para": [
+                2.8,
+                -1.4
+              ]
+            }
+          ],
+          "anim": {
+            "oscila": {
+              "eixo": "y",
+              "amp": 0.8,
+              "freq": 0.1
+            }
+          }
+        },
+        {
+          "id": "rotor0",
+          "asset": "helice",
+          "pos": [
+            -0.9,
+            0.7699999999999999,
+            0
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 18.7,
+              "ate": 22.5,
+              "para": [
+                1.9,
+                -1.4
+              ]
+            }
+          ],
+          "anim": {
+            "oscila": {
+              "eixo": "y",
+              "amp": 0.8,
+              "freq": 0.1
+            },
+            "eixo": "x",
+            "giro": [
+              [
+                18.7,
+                90
+              ],
+              [
+                22.5,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor1",
+          "asset": "helice",
+          "pos": [
+            0.9,
+            0.7699999999999999,
+            0
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 18.7,
+              "ate": 22.5,
+              "para": [
+                3.6999999999999997,
+                -1.4
+              ]
+            }
+          ],
+          "anim": {
+            "oscila": {
+              "eixo": "y",
+              "amp": 0.8,
+              "freq": 0.1
+            },
+            "eixo": "x",
+            "giro": [
+              [
+                18.7,
+                90
+              ],
+              [
+                22.5,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor2",
+          "asset": "helice",
+          "pos": [
+            0,
+            0.7699999999999999,
+            0.9
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 18.7,
+              "ate": 22.5,
+              "para": [
+                2.8,
+                -0.4999999999999999
+              ]
+            }
+          ],
+          "anim": {
+            "oscila": {
+              "eixo": "y",
+              "amp": 0.8,
+              "freq": 0.1
+            },
+            "eixo": "x",
+            "giro": [
+              [
+                18.7,
+                90
+              ],
+              [
+                22.5,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor3",
+          "asset": "helice",
+          "pos": [
+            0,
+            0.7699999999999999,
+            -0.9
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 18.7,
+              "ate": 22.5,
+              "para": [
+                2.8,
+                -2.3
+              ]
+            }
+          ],
+          "anim": {
+            "oscila": {
+              "eixo": "y",
+              "amp": 0.8,
+              "freq": 0.1
+            },
+            "eixo": "x",
+            "giro": [
+              [
+                18.7,
+                90
+              ],
+              [
+                22.5,
+                90
+              ]
+            ]
+          }
+        }
+      ],
+      "personagens": [
+        {
+          "id": "luan",
+          "preset": "homem",
+          "pos": [
+            -0.8,
+            0,
+            -0.75
+          ],
+          "acoes": [
+            {
+              "clip": "look_around",
+              "de": 18.7,
+              "ate": 22.5
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "tipo": "travelling",
+        "de": {
+          "pos": [
+            3,
+            4,
+            7
+          ],
+          "olha": [
+            0,
+            1.45,
+            0
+          ]
+        },
+        "para": {
+          "pos": [
+            5.7,
+            4.4,
+            5.9
+          ],
+          "olha": [
+            2.8,
+            1.85,
+            -1.4
+          ]
+        }
+      }
+    },
+    {
+      "inicio": 22.5,
+      "fim": 26.5,
+      "objetos": [
+        {
+          "id": "drone",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.75,
+              0.34,
+              0.75
+            ],
+            "cor": "#edf0e2",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 22.5,
+              "ate": 26.5,
+              "para": [
+                0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "braco1",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              2,
+              0.09,
+              0.12
+            ],
+            "cor": "#333e3b",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 22.5,
+              "ate": 26.5,
+              "para": [
+                0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "braco2",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.12,
+              0.09,
+              2
+            ],
+            "cor": "#333e3b",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 22.5,
+              "ate": 26.5,
+              "para": [
+                0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rotor0",
+          "asset": "helice",
+          "pos": [
+            -0.9,
+            0.7699999999999999,
+            0
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 22.5,
+              "ate": 26.5,
+              "para": [
+                -0.9,
+                0.0
+              ]
+            }
+          ],
+          "anim": {
+            "eixo": "x",
+            "giro": [
+              [
+                22.5,
+                90
+              ],
+              [
+                26.5,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor1",
+          "asset": "helice",
+          "pos": [
+            0.9,
+            0.7699999999999999,
+            0
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 22.5,
+              "ate": 26.5,
+              "para": [
+                0.9,
+                0.0
+              ]
+            }
+          ],
+          "anim": {
+            "eixo": "x",
+            "giro": [
+              [
+                22.5,
+                90
+              ],
+              [
+                26.5,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor2",
+          "asset": "helice",
+          "pos": [
+            0,
+            0.7699999999999999,
+            0.9
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 22.5,
+              "ate": 26.5,
+              "para": [
+                0,
+                0.9
+              ]
+            }
+          ],
+          "anim": {
+            "eixo": "x",
+            "giro": [
+              [
+                22.5,
+                90
+              ],
+              [
+                26.5,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor3",
+          "asset": "helice",
+          "pos": [
+            0,
+            0.7699999999999999,
+            -0.9
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 22.5,
+              "ate": 26.5,
+              "para": [
+                0,
+                -0.9
+              ]
+            }
+          ],
+          "anim": {
+            "eixo": "x",
+            "giro": [
+              [
+                22.5,
+                90
+              ],
+              [
+                26.5,
+                90
+              ]
+            ]
+          }
+        }
+      ],
+      "personagens": [
+        {
+          "id": "luan",
+          "preset": "homem",
+          "pos": [
+            -2,
+            0,
+            1
+          ],
+          "acoes": [
+            {
+              "clip": "walk",
+              "de": 22.5,
+              "ate": 26.5
+            }
+          ],
+          "movimentos": [
+            {
+              "de": 22.5,
+              "ate": 26.5,
+              "para": [
+                -0.8,
+                1
+              ]
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "tipo": "fixa",
+        "alvo": "drone",
+        "plano": "geral",
+        "angulo": 30,
+        "elevacao": 28,
+        "deriva": -18,
+        "olhaDesloca": [
+          0,
+          0.2,
+          0
+        ],
+        "pos": [
+          1.3,
+          3.3,
+          7.2
+        ],
+        "olha": [
+          -0.55,
+          1.05,
+          0
+        ]
+      }
+    },
+    {
+      "inicio": 26.5,
+      "fim": 30,
+      "objetos": [
+        {
+          "id": "drone",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.75,
+              0.34,
+              0.75
+            ],
+            "cor": "#edf0e2",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 26.5,
+              "ate": 30,
+              "para": [
+                2.8,
+                -1.4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "braco1",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              2,
+              0.09,
+              0.12
+            ],
+            "cor": "#333e3b",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 26.5,
+              "ate": 30,
+              "para": [
+                2.8,
+                -1.4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "braco2",
+          "asset": "forma",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "params": {
+            "tamanho": [
+              0.12,
+              0.09,
+              2
+            ],
+            "cor": "#333e3b",
+            "apoiada": false
+          },
+          "movimentos": [
+            {
+              "de": 26.5,
+              "ate": 30,
+              "para": [
+                2.8,
+                -1.4
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rotor0",
+          "asset": "helice",
+          "pos": [
+            -0.9,
+            0.7699999999999999,
+            0
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 26.5,
+              "ate": 30,
+              "para": [
+                1.9,
+                -1.4
+              ]
+            }
+          ],
+          "anim": {
+            "eixo": "x",
+            "giro": [
+              [
+                26.5,
+                90
+              ],
+              [
+                30,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor1",
+          "asset": "helice",
+          "pos": [
+            0.9,
+            0.7699999999999999,
+            0
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 26.5,
+              "ate": 30,
+              "para": [
+                3.6999999999999997,
+                -1.4
+              ]
+            }
+          ],
+          "anim": {
+            "eixo": "x",
+            "giro": [
+              [
+                26.5,
+                90
+              ],
+              [
+                30,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor2",
+          "asset": "helice",
+          "pos": [
+            0,
+            0.7699999999999999,
+            0.9
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 26.5,
+              "ate": 30,
+              "para": [
+                2.8,
+                -0.4999999999999999
+              ]
+            }
+          ],
+          "anim": {
+            "eixo": "x",
+            "giro": [
+              [
+                26.5,
+                90
+              ],
+              [
+                30,
+                90
+              ]
+            ]
+          }
+        },
+        {
+          "id": "rotor3",
+          "asset": "helice",
+          "pos": [
+            0,
+            0.7699999999999999,
+            -0.9
+          ],
+          "params": {
+            "raio": 0.36,
+            "pas": 3,
+            "cor": "#35463f",
+            "velocidade": 650
+          },
+          "movimentos": [
+            {
+              "de": 26.5,
+              "ate": 30,
+              "para": [
+                2.8,
+                -2.3
+              ]
+            }
+          ],
+          "anim": {
+            "eixo": "x",
+            "giro": [
+              [
+                26.5,
+                90
+              ],
+              [
+                30,
+                90
+              ]
+            ]
+          }
+        }
+      ],
+      "personagens": [
+        {
+          "id": "luan",
+          "preset": "homem",
+          "pos": [
+            -0.8,
+            0,
+            -0.75
+          ],
+          "acoes": [
+            {
+              "clip": "look_around",
+              "de": 26.5,
+              "ate": 30
+            }
+          ]
+        }
+      ],
+      "camera": {
+        "tipo": "travelling",
+        "de": {
+          "pos": [
+            3,
+            4,
+            7
+          ],
+          "olha": [
+            0,
+            1.45,
+            0
+          ]
+        },
+        "para": {
+          "pos": [
+            5.7,
+            4.4,
+            5.9
+          ],
+          "olha": [
+            2.8,
+            1.85,
+            -1.4
+          ]
+        }
+      }
+    }
+  ]
+}
