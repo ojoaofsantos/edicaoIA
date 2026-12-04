@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #ag-luz { --cor: var(--positivo); left: -160px; top: 760px; }
+    #ag-flash { position: absolute; inset: 0; background: #fff; }
+    #ag-rot { position: absolute; left: 0; width: 1080px; top: 380px; text-align: center; letter-spacing: 0.4em; color: #8CF5AE; }
+    #ag-rec { position: absolute; left: 400px; top: 430px; width: 280px; height: 280px; border-radius: 50%;
+      border: 8px solid rgba(255,255,255,.85); display: flex; align-items: center; justify-content: center; }
+    #ag-rec-in { width: 150px; height: 150px; border-radius: 50%; background: #FF2E3A; box-shadow: 0 0 40px #FF2E3A; }
+    #ag-grava { position: absolute; left: 0; width: 1080px; top: 740px; text-align: center; font-size: 74px; }
+    #ag-graf { position: absolute; left: 140px; top: 470px; width: 800px; height: 420px; overflow: visible; }
+    #ag-linha { filter: drop-shadow(0 0 12px #2BE36A); opacity: 0; }
+    #ag-ok { position: absolute; left: 470px; top: 930px; width: 140px; height: 140px; border-radius: 50%; background: var(--positivo);
+      display: flex; align-items: center; justify-content: center; box-shadow: 0 0 60px rgba(43,227,106,.7); }
+    #ag-dia { position: absolute; left: 0; width: 1080px; top: 1110px; text-align: center; font-size: 150px; color: var(--positivo); }
+    #ag-ilus { position: absolute; left: 140px; top: 900px; }
+  </style>
+  <div id="root" data-composition-id="agora" data-width="1080" data-height="1920">
+    <div id="ag-luz" class="brilho"></div>
+    <div class="grade"></div>
+    <div id="ag-rot" class="rotulo">AGORA</div>
+    <div id="ag-rec"><div id="ag-rec-in"></div></div>
+    <div id="ag-grava" class="serif">você grava</div>
+    <svg id="ag-graf" viewBox="0 0 800 420">
+      <path id="ag-linha" d="M0,380 C160,370 230,330 330,260 S520,90 800,40" fill="none" stroke="#2BE36A" stroke-width="10" stroke-linecap="round" />
+      <circle id="ag-ponto" cx="800" cy="40" r="18" fill="#fff" />
+    </svg>
+    <div id="ag-ilus" class="ilustrativo">ilustrativo</div>
+    <div id="ag-ok"><svg width="80" height="80" viewBox="0 0 24 24"><path id="ag-check" d="M4 12.5l5 5L20 6.5" fill="none" stroke="#06140B" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+    <div id="ag-dia" class="heavy neon">NO MESMO DIA</div>
+    <div id="ag-flash"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const S = 3.5;
+    const t = (x, n = 1) => Estilo.em(x, n) - S;
+    // transição flash (com shutter no índice): branco que apaga em 0,25 s
+    tl.fromTo("#ag-flash", { opacity: 1 }, { opacity: 0, duration: 0.28, ease: "power2.out" }, 0);
+    tl.fromTo("#ag-luz", { opacity: 0.2 }, { opacity: 0.7, duration: 4, ease: "sine.inOut" }, 0);
+    Estilo.blurIn(tl, "#ag-rot", t("agora") - 0.1, { blur: 10, y: 10 });
+    // "você grava": botão REC
+    Estilo.popIn(tl, "#ag-rec", t("você") - 0.15);
+    tl.fromTo("#ag-rec-in", { scale: 1, borderRadius: "50%" }, { scale: 0.62, borderRadius: "22%", duration: 0.25, ease: "back.out(2)" }, t("grava"));
+    Estilo.blurIn(tl, "#ag-grava", t("grava") - 0.05);
+    // "e a edição fica pronta": REC sai, curva sobe
+    Estilo.sai(tl, ["#ag-rec", "#ag-grava"], t("edição") - 0.25);
+    tl.set("#ag-linha", { opacity: 1 }, t("edição") - 0.1);
+    Estilo.traca(tl, "#ag-linha", t("edição") - 0.1, { dur: 0.9 });
+    tl.fromTo("#ag-ponto", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t("edição") + 0.75);
+    Estilo.blurIn(tl, "#ag-ilus", t("edição"), { y: 0, blur: 6 });
+    Estilo.popIn(tl, "#ag-ok", t("pronta") - 0.05);
+    Estilo.traca(tl, "#ag-check", t("pronta") + 0.12, { dur: 0.3, ease: "power2.out" });
+    // "no mesmo dia": manchete verde neon
+    tl.fromTo("#ag-dia", { scale: 0.7, opacity: 0, filter: "blur(20px)" },
+      { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, t("no", 1) - 0.05);
+    tl.fromTo("#ag-dia", { textShadow: "0 0 18px #2BE36A, 0 0 48px #2BE36A" },
+      { textShadow: "0 0 28px #2BE36A, 0 0 90px #2BE36A", duration: 0.6, yoyo: true, repeat: 2, ease: "sine.inOut" }, t("dia") + 0.2);
+    window.__timelines["agora"] = tl;
+  </script>
+</template>

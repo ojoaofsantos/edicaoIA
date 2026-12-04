@@ -36,3 +36,15 @@ Mais recente embaixo de cada bloco. Se algo conflitar com `estilo/ESTILO.md`, ES
 - Legenda com destaque amarelo ou sem cor de destaque?
 - Aprovação dos planos de HJOH1897/DZOT5786 (`plano_HJOH1897_DZOT5786.json`, `plano_v2.json`).
 - Refazer versão WhatsApp do IMG_1867 com a v3; refazer amostras com a correção de fonte.
+
+## Vídeos 3D e registros (11–12/2026)
+| Data | Decisão | Por quê / como aplicar |
+|---|---|---|
+| 22/11/2026 | Renders e Whisper usando o máximo de RAM livre (`--workers` ≈ RAM livre MB × 0,85 / 450, até 12) | pedido de João; um render por vez |
+| 27/11/2026 | Vídeos 3D com **drone de alta qualidade** modelado por código; não usar os bonecos/formas simples do `kit-video-3d` | os primeiros não tinham ficado bons → `kit-agro-3d/biblioteca/drone.js` |
+| 27/11/2026 | Quando João pede, renderizar sem nova aprovação (narração regravada com mudanças) | exceção pedida por ele; registrar na entrega |
+| 01/12/2026 | **Storyboard aprovado é contrato**: nada some nem muda sem aviso; conferir quadro a quadro antes do render final | selo sumiu no rota_drone (ESTILO §0.2 item 9) |
+| 01/12/2026 | **Sem selo "animação ilustrativa"** em vídeo nem storyboard | pedido de João (ESTILO §12) |
+| 01/12/2026 | Modelar referências (espanhol) com a narração de João e **formas novas de mostrar**, não cópia | fluxo_ar_cafe, rota_drone |
+| 03/12/2026 | Selfie/interno em HLG: conversão B (npl 1000), sem outra correção de cor | "não modifique as cores, estão muito estouradas" (ESTILO §0.2 item 10) |
+| 04/12/2026 | **Nada fica só na memória do Claude ou em `trabalho/`**: tudo registrado em skills, ferramentas e `contexto/` | para ensinar alunos e manter consistência → `contexto/COMO-REGISTRAR.md` |

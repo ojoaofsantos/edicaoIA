@@ -1,0 +1,21 @@
+<template>
+  <!-- Legenda palavra a palavra: a palavra acende quando é falada (refs 4791, 2520, 7048).
+       A posição muda com o layout: tela cheia y=1180; tela dividida y=1035 (logo acima do cartão). -->
+  <style>
+    #root { position: absolute; inset: 0; }
+    #lg-caixa { position: absolute; inset: 0; }
+  </style>
+  <div id="root" data-composition-id="legendas" data-width="1080" data-height="1920">
+    <div id="lg-caixa" class="legendas"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const caixa = document.querySelector("#lg-caixa");
+    const corte1 = Estilo.em("defina") - 0.12;   // vira tela dividida
+    const corte2 = Estilo.em("fontes") + 0.5;    // volta para tela cheia
+    Estilo.legendas(tl, caixa, { ate: corte1, y: 1180, max: 3 });
+    Estilo.legendas(tl, caixa, { de: corte1, ate: corte2, y: 1035, max: 3, fortes: ["estilo", "referências"] });
+    Estilo.legendas(tl, caixa, { de: corte2, y: 1180, max: 3 });
+    window.__timelines["legendas"] = tl;
+  </script>
+</template>

@@ -39,6 +39,12 @@
    - **Nunca esconder ou apagar** um elemento aprovado para resolver sobreposição, tempo curto ou aviso do `hyperframes check`: mover, redimensionar ou antecipar a entrada.
    - Se algo precisar mudar mesmo assim, **avisar João antes do render final**, com o motivo.
 
+10. **Cor do selfie interno em HLG estourou com `npl=203`** (correção de João, IMG_2382, 03/12/2026): em ambiente interno claro, a conversão padrão do `cortar.py` deixou parede quase branca e pele rosada (YAVG 156). João escolheu a conversão **B: `zscale=t=linear:npl=1000` + mobius 0,3 `desat=0`** (YAVG 117, parede cinza-bege, pele neutra). Para vídeos gravados em ambiente interno/selfie, comparar quadros A (203) × B (1000) × C (hable) antes de cortar e **não aplicar nenhuma correção de cor além da conversão**. O `cortar.py` usa 203 por padrão (bom para drone/céu aberto). Para comparar, rode `cortar.py <plano> --amostra-npl <seg>`, que gera A, B e C em `trabalho/conferencia/`. Para cortar com a B, use `--npl 1000` ou `"npl": 1000` no plano.
+
+11. **Cabeça inteira na tela dividida** (João, IMG_2382, 03/12/2026): no cartão do apresentador o cabelo estava cortado. Regra: o cartão mostra a **cabeça inteira** (cabelo e queixo dentro do cartão) e a legenda fica abaixo do queixo. Geometria que funcionou (selfie 1080×1920, olhos ≈ (580,800), cabelo y≈360, queixo y≈1090): cartão `inset(800px 100px 50px 100px)` (x 100–980, y 800–1870), escala 0,83, olhos em y=1180 do quadro; painel acima em y 268–768; legenda y=1425. Conferir por snapshot em todos os trechos de tela dividida antes de renderizar.
+12. **Tipografia cinética centralizada e menor** (João, 03/12/2026): blocos de letreiro sempre **centralizados em x=540** (`.blk { left:0; width:1080px }`, texto centralizado). Para não invadir a safe zone, **reduzir o tamanho da fonte**, nunca deslocar o bloco: nenhuma linha acima de ~690 px de largura abaixo de y 860 (medir com Chrome/puppeteer, não a olho).
+13. **Menos SFX** (João, 03/12/2026): no máximo ~1 SFX a cada 12 s (vídeo de 54 s → 4). Só nas transições mais marcantes (blur+elemento, flash, zoom in, push); cortes secos e slide ficam sem som.
+
 ## 1. A ideia em uma frase
 
 Vídeo vertical em que **cada frase falada vira uma imagem**: a fala manda no corte, e a tela muda de forma significativa a cada 1–3 s com tipografia de contraste, objetos/ícones e mini-interfaces que explicam a ideia — nunca enfeite solto.

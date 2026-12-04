@@ -19,9 +19,9 @@ O estilo está decidido em `estilo/ESTILO.md` e já implementado em peças reuti
 
 ## Antes de editar
 
-1. Leia `estilo/ESTILO.md` inteiro (ritmo, layout, looks, tipografia, movimento, som, vocabulário de cenas, checklist). Consulte `estilo/REFERENCIAS.md` quando precisar de uma ideia de cena específica e abra a folha `trabalho/analise-referencias/<ref>/folha.jpg` para ver.
+1. Leia `estilo/ESTILO.md` inteiro (ritmo, layout, looks, tipografia, movimento, som, vocabulário de cenas, checklist). Consulte `estilo/REFERENCIAS.md` quando precisar de uma ideia de cena específica e abra a folha `trabalho/analise-referencias/<ref>/folha.jpg` para ver (se não existir, gere com `python ferramentas/analisar_referencias.py`).
 2. Precisa existir um `trabalho/plano.json` **aprovado por João** (skill `plano-de-edicao`). Sem aprovação explícita, pare e peça. A exceção são takes de teste que ele pediu explicitamente.
-3. Leia a skill `/hyperframes` (contrato de render) antes de escrever composições; as amostras em `trabalho/amostras/take1..3` são exemplos completos e corretos — copie a estrutura delas.
+3. Leia a skill `/hyperframes` (contrato de render) antes de escrever composições; as amostras em `ferramentas/kit-hyperframes/amostras/take1..3` são exemplos completos e corretos — copie a estrutura delas.
 
 ## Passo a passo
 
@@ -43,7 +43,7 @@ O `plano.json` tem tempos do **bruto**; use `corte.mp4.mapa.json` para levá-los
 
 ### 4. Montar as cenas
 
-- **Formato B (João falando)** — siga `trabalho/amostras/take3`:
+- **Formato B (João falando)** — siga `ferramentas/kit-hyperframes/amostras/take3`:
   - `compositions/camera.html` com o `<video>` do corte (`data-has-audio="true"`, sem `<audio id="voz">` separado), alternando tela cheia ↔ cartão (`clip-path` + escala/posição do quadro) nos pontos do plano;
   - `compositions/painel.html` com o conteúdo gráfico de cada trecho (um estado por ideia, entrando na palavra);
   - `compositions/legendas.html` com `Estilo.legendas` em cada trecho de layout (`de`/`ate`/`y`).
@@ -80,3 +80,14 @@ O render sai com a voz baixa (≈ −21 LUFS); o `finalizar.py` é obrigatório.
 - Não invente dados; gráfico sem dado real leva `<div class="ilustrativo">ilustrativo</div>`.
 - Não use marcas/logos de terceiros nem copie telas das referências.
 - Quando João pedir um ajuste de gosto ("mais rápido", "menos cor"), aplique e **registre a preferência** no `estilo/ESTILO.md` (seção certa ou "Decisões em aberto"), para valer nos próximos vídeos.
+- Bruto HDR gravado em ambiente interno ou selfie: antes de cortar, rode `cortar.py <plano> --amostra-npl <seg>` e mostre as três opções a João. A padrão estoura nesses casos; normalmente a escolhida é `--npl 1000`.
+- Legenda que quebra em 2 linhas: `Estilo.legendas({ ..., maxChars: 21 })`.
+
+## Ao entregar: registrar (obrigatório)
+
+Siga `contexto/COMO-REGISTRAR.md`:
+- Registre o vídeo em `contexto/projetos.md`.
+- Correções de João vão para `ESTILO.md` e `decisoes.md`; erros técnicos, para `armadilhas-tecnicas.md`.
+- Todo script feito dentro de `trabalho/<nome>/` que sirva para outros vídeos vira ferramenta genérica em `ferramentas/` e entra na tabela do `CLAUDE.md`.
+
+Nada fica só na memória ou na pasta do projeto.

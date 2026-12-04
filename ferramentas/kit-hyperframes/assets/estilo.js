@@ -146,7 +146,9 @@
         g.push(w);
         const prox = ws[i + 1];
         const pausa = prox ? prox.start - w.end : 1;
-        if (g.length >= max || /[.,!?:;]$/.test(w.text) || pausa > 0.15 || !prox) { grupos.push(g); g = []; }
+        // maxChars (opcional): fecha o grupo antes que a legenda quebre em 2 linhas (vindo do IMG_2406, 04/12/2026)
+        const nx = prox ? g.concat(prox).map((x) => x.text).join(' ').length : 0;
+        if (g.length >= max || (o.maxChars && nx > o.maxChars) || /[.,!?:;]$/.test(w.text) || pausa > 0.15 || !prox) { grupos.push(g); g = []; }
       });
       grupos.forEach((grp, gi) => {
         const div = document.createElement("div");

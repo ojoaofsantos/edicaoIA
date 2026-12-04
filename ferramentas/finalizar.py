@@ -5,6 +5,7 @@ Uso:
 
 - --trilha musica.wav: mixa a trilha --trilha-db (18) dB abaixo da voz, com ducking (sidechain) quando há fala.
 - Normaliza o áudio em 2 passadas (EBU R128) para -14 LUFS integrados, pico ≤ -1 dBTP; vídeo copiado sem recodificar.
+- --limite 0.85: limitador de pico a 192 kHz depois do loudnorm (padrão ligado; 0 desliga).
 - Gera trabalho/conferencia/<nome>_quadros.jpg (16 quadros com tempo) para revisar antes de entregar.
 - Imprime um resumo: duração, resolução, fps, LUFS final.
 --no-lugar: substitui o próprio arquivo de entrada.
@@ -47,6 +48,8 @@ def main():
     ap.add_argument("--no-lugar", action="store_true")
     ap.add_argument("--trilha", help="música de fundo (wav/mp3) a mixar sob a voz, com ducking")
     ap.add_argument("--trilha-db", type=float, default=18.0, help="quantos dB a trilha fica abaixo da voz")
+    ap.add_argument("--limite", type=float, default=0.85,
+                    help="teto do limitador de pico (linear; 0.85 ≈ −1,4 dBFS). 0 desliga")
     a = ap.parse_args()
     ent = Path(a.entrada).resolve()
     if a.no_lugar:
@@ -74,6 +77,10 @@ def main():
     filtro = (f"loudnorm={alvo}:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
               f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:"
               f"offset={m['target_offset']}:linear=true")
+    # loudnorm sozinho deixava o pico em ≈ −0,1 dBTP depois do AAC (vídeos 3D de 01–03/12/2026).
+    # Limitador a 192 kHz (aproxima o pico real) com folga para o encoder: −1 dBTP garantido.
+    if a.limite > 0:
+        filtro += f",aresample=192000,alimiter=limit={a.limite}:level=false:attack=1:release=60,aresample=48000"
     ff("-loglevel", "error", "-y", "-i", ent, "-i", fonte_audio, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
        "-af", filtro, "-ar", "48000", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-shortest", saida)
     if tmp:
@@ -104,6 +111,8 @@ def main():
     print(f"{saida.name}: {dur:.2f}s · {v['width']}x{v['height']} · {v['r_frame_rate']} fps · "
           f"{lufs.group(1) if lufs else '?'} LUFS · pico {pico.group(1) if pico else '?'} dBTP")
     print("Quadros para revisão:", folha)
+    if pico and float(pico.group(1)) > -1.0:
+        print(f"ATENÇÃO: pico {pico.group(1)} dBTP acima de −1. Rode de novo com --limite 0.8.")
 
 
 if __name__ == "__main__":

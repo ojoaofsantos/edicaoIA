@@ -1,0 +1,74 @@
+<template>
+  <!-- Painel gráfico da tela dividida (área 0–1120 px). Três estados ligados à fala:
+       1) "Passo 3 · Defina o estilo" + leque de cores   2) referências (3 cartões 9:16)
+       3) o que a IA aprende: ritmo, cores, fontes        -->
+  <style>
+    #root { position: absolute; inset: 0; }
+    #pn-kicker { position: absolute; left: 0; width: 1080px; top: 250px; text-align: center; }
+    #pn-titulo { position: absolute; left: 0; width: 1080px; top: 300px; text-align: center; font-size: 88px; color: var(--tinta); }
+    /* leque de cores */
+    #pn-leque { position: absolute; left: 540px; top: 860px; }
+    .pn-lamina { position: absolute; left: -40px; top: -400px; width: 80px; height: 400px; border-radius: 40px;
+      transform-origin: 50% 100%; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+    /* referências */
+    .pn-ref { position: absolute; top: 470px; width: 230px; height: 410px; border-radius: 26px; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,.6); border: 3px solid rgba(255,255,255,.12); opacity: 0; }
+    .pn-ref b { position: absolute; left: 18px; bottom: 26px; font: 800 34px/1 "Inter", sans-serif; letter-spacing: -.02em; }
+    .pn-ref i { position: absolute; left: 18px; top: 22px; font: 400 22px/1 "Space Mono", monospace; opacity: .7; font-style: normal; }
+    #pn-r1 { left: 140px; background: linear-gradient(160deg, #ECEBE8, #D6D3CC); color: #6B1FE0; }
+    #pn-r2 { left: 425px; background: radial-gradient(circle at 50% 30%, #2BE36A55, #07070A 70%); color: #2BE36A; }
+    #pn-r3 { left: 710px; background: linear-gradient(160deg, #EBE4D6, #D9CFBC); color: #D8542C; }
+    /* o que aprende */
+    .pn-chip { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; }
+    .pn-chip .chip { font-size: 52px; padding: 22px 40px; background: var(--cartao); color: var(--tinta); border: 2px solid rgba(255,255,255,.08); }
+    #pn-c1 { top: 470px; } #pn-c2 { top: 640px; } #pn-c3 { top: 810px; }
+    .pn-onda { display: inline-flex; gap: 6px; align-items: center; height: 44px; }
+    .pn-onda span { width: 7px; border-radius: 4px; background: var(--acento); }
+    .pn-cor { width: 36px; height: 36px; border-radius: 50%; display: inline-block; margin-left: -8px; border: 3px solid var(--cartao); }
+    .pn-aa { font: 700 46px/1 "Playfair Display", serif; font-style: italic; color: var(--acento); }
+  </style>
+  <div id="root" data-composition-id="painel" data-width="1080" data-height="1920">
+    <div class="grade"></div>
+    <div id="pn-kicker" class="kicker">Passo 3</div>
+    <div id="pn-titulo" class="titulo"><span class="mascara"><span class="palavra pn-tw">Defina</span></span> <span class="mascara"><span class="palavra pn-tw">o</span></span> <span class="mascara"><span class="palavra pn-tw serif-b acento">estilo</span></span></div>
+
+    <div id="pn-leque">
+      <div class="pn-lamina" style="background:#6B1FE0"></div><div class="pn-lamina" style="background:#2BE36A"></div>
+      <div class="pn-lamina" style="background:#FFC21A"></div><div class="pn-lamina" style="background:#FF5A1F"></div>
+      <div class="pn-lamina" style="background:#FF2E3A"></div><div class="pn-lamina" style="background:#ECEBE8"></div>
+    </div>
+
+    <div id="pn-r1" class="pn-ref"><i>ref 01</i><b>claro</b></div>
+    <div id="pn-r2" class="pn-ref"><i>ref 02</i><b>noite</b></div>
+    <div id="pn-r3" class="pn-ref"><i>ref 03</i><b>papel</b></div>
+
+    <div id="pn-c1" class="pn-chip"><span class="chip"><span class="pn-onda"><span style="height:14px"></span><span style="height:34px"></span><span style="height:22px"></span><span style="height:44px"></span><span style="height:18px"></span><span style="height:30px"></span></span> ritmo</span></div>
+    <div id="pn-c2" class="pn-chip"><span class="chip"><span><span class="pn-cor" style="background:#6B1FE0;margin-left:0"></span><span class="pn-cor" style="background:#2BE36A"></span><span class="pn-cor" style="background:#FFC21A"></span></span> cores</span></div>
+    <div id="pn-c3" class="pn-chip"><span class="chip"><span class="pn-aa">Aa</span> fontes</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const t = (x, n = 1) => Estilo.em(x, n);
+    // estado 1 — título entra quando a câmera vira cartão
+    tl.set("#pn-kicker", { opacity: 0 }, 0);
+    Estilo.blurIn(tl, "#pn-kicker", t("defina") - 0.05, { y: 10, blur: 8 });
+    Estilo.slideUp(tl, ".pn-tw", t("defina"), { stagger: 0.12 });
+    const laminas = gsap.utils.toArray(".pn-lamina");
+    tl.fromTo(laminas, { rotation: 0, opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.03 }, t("estilo") - 0.1);
+    laminas.forEach((l, i) => tl.to(l, { rotation: -50 + i * 20, duration: 0.6, ease: "back.out(1.6)" }, t("estilo")));
+    // estado 2 — referências (whoosh no índice em 4.5 s)
+    tl.to(laminas, { rotation: 0, opacity: 0, duration: 0.3, ease: "power3.in" }, t("você") - 0.3);
+    Estilo.slideIn(tl, "#pn-r1", t("referências") - 0.12, "esquerda", { dist: 400, dur: 0.5 });
+    Estilo.slideIn(tl, "#pn-r2", t("referências") - 0.04, "baixo", { dist: 300, dur: 0.5 });
+    Estilo.slideIn(tl, "#pn-r3", t("referências") + 0.04, "direita", { dist: 400, dur: 0.5 });
+    tl.to("#pn-r1", { rotation: -6, duration: 0.5, ease: "power2.out" }, t("referências") + 0.3);
+    tl.to("#pn-r3", { rotation: 6, duration: 0.5, ease: "power2.out" }, t("referências") + 0.3);
+    // estado 3 — a IA aprende: refs encolhem para o topo, chips entram em cada palavra
+    tl.to(".pn-ref", { scale: 0.35, y: -240, opacity: 0, duration: 0.4, ease: "power3.in", stagger: 0.05 }, t("aprende") - 0.1);
+    [["#pn-c1", "ritmo"], ["#pn-c2", "cores"], ["#pn-c3", "fontes"]].forEach(([id, w]) => {
+      tl.fromTo(id, { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(2.2)" }, t(w) - 0.04);
+    });
+    tl.fromTo(".pn-onda span", { scaleY: 0.3 }, { scaleY: 1.2, duration: 0.18, ease: "sine.inOut", yoyo: true, repeat: 7, stagger: 0.05 }, t("ritmo"));
+    window.__timelines["painel"] = tl;
+  </script>
+</template>

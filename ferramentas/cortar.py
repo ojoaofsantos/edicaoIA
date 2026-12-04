@@ -41,7 +41,10 @@ for s in (sys.stdout, sys.stderr):
 # HDR (HLG do iPhone) → SDR. Branco de referência HLG = 203 nits (ITU-R BT.2408) → 1.0 linear;
 # altas luzes comprimidas com mobius SEM dessaturar. (Versão antiga usava npl=165 + exposição −1,45 +
 # desat=0.8: tirava a cor do céu e do rosto e deixava tudo leitoso — não volte a ela.)
-TOM_HDR = ("zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,"
+# npl: 203 para externo/drone/céu aberto (padrão). Selfie/ambiente interno claro estoura com 203 (parede
+# branca, pele rosada; IMG_2382/2406, 12/2026): use --npl 1000 ("conversão B", escolhida por João).
+# Na dúvida, gere um quadro com cada opção (--amostra-npl) e mostre a João antes de cortar.
+TOM_HDR = ("zscale=t=linear:npl={npl},format=gbrpf32le,zscale=p=bt709,"
            "tonemap=mobius:param=0.3:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p")
 # Etiquetas de cor gravadas no próprio fluxo H.264. Sem elas o Chrome (render da HyperFrames)
 # interpreta o vídeo errado: +9% de brilho, branco acima de 235 e −27% de saturação.
@@ -107,10 +110,25 @@ def main():
     ap.add_argument("--versao")
     ap.add_argument("--saida")
     ap.add_argument("--folga", type=float, default=0.06)
+    ap.add_argument("--npl", type=int, default=None,
+                    help="branco de referência do HDR→SDR (203 externo; 1000 selfie/interno). Também pode vir do plano: \"npl\"")
+    ap.add_argument("--amostra-npl", type=float, metavar="SEG",
+                    help="só gera trabalho/conferencia/<video>_npl_<valor>.jpg (203, 1000 e hable) no instante SEG do bruto, para escolher")
     a = ap.parse_args()
     plano = json.loads(Path(a.plano).read_text(encoding="utf-8-sig"))
     video = Path(plano["video"]) if Path(plano["video"]).is_absolute() else RAIZ / plano["video"]
     info = sonda(video)
+    npl = a.npl or plano.get("npl") or 203
+    if a.amostra_npl is not None:
+        conf = RAIZ / "trabalho" / "conferencia"
+        conf.mkdir(parents=True, exist_ok=True)
+        opcoes = {"203": TOM_HDR.format(npl=203), "1000": TOM_HDR.format(npl=1000),
+                  "hable": TOM_HDR.format(npl=1000).replace("tonemap=mobius:param=0.3", "tonemap=hable")}
+        for nome, vf in opcoes.items():
+            out = conf / f"{video.stem}_npl_{nome}.jpg"
+            ff(["-ss", a.amostra_npl, "-i", video, "-frames:v", 1, "-vf", vf + ",scale=540:-2", "-q:v", 3, out], "amostra")
+            print(out)
+        return
     sufixo = f"_{a.versao}" if a.versao else ""
     saida = Path(a.saida) if a.saida else RAIZ / "trabalho" / video.stem / f"corte{sufixo}.mp4"
     pecas_dir = saida.parent / f"pecas{sufixo}"
@@ -122,7 +140,9 @@ def main():
     W, H = info["w"], info["h"]
     cams = plano.get("camera") or [{"editado_inicio": 0, "editado_fim": "fim", "z0": 1, "z1": 1,
                                      "cx": W / 2, "cy": H / 2}]
-    tom = TOM_HDR + "," if info["hdr"] else ""
+    tom = TOM_HDR.format(npl=npl) + "," if info["hdr"] else ""
+    if info["hdr"]:
+        print(f"HDR→SDR com npl={npl}")
 
     # peças de vídeo = interseção trechos × enquadramentos
     # enquadramentos contíguos: cada um começa onde o anterior termina (evita quadros duplicados
@@ -163,7 +183,7 @@ def main():
                        f"crop='min(iw,ih*9/16)':'min(ih,iw*16/9)'," + pan)
             arq = pecas_dir / f"v{n:02d}.mkv"
             ff(["-ss", f"{src:.3f}", "-t", f"{(e1 - e0) + 0.3:.3f}", "-i", video, "-an",
-                "-vf", f"fps={FPS},{tom}{pan},setsar=1,trim=end_frame={nq}",
+                "-vf", f"fps={FPS},{tom}{pan},setsar=1,tpad=stop=4:stop_mode=clone,trim=end_frame={nq}",
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "12", "-pix_fmt", "yuv420p", *TAGS_709, arq], f"vídeo {n}")
             lista.append(arq)
             print(f"  peça {n:02d}: editado {e0:6.2f}–{e1:6.2f}  bruto {src:7.2f}  zoom {za:.2f}→{zb:.2f}", flush=True)
@@ -182,7 +202,7 @@ def main():
     (pecas_dir / "v.txt").write_text("".join(f"file '{p.name}'\n" for p in lista), encoding="utf-8")
     (pecas_dir / "a.txt").write_text("".join(f"file '{p.name}'\n" for p in alist), encoding="utf-8")
     ff(["-f", "concat", "-safe", "0", "-i", pecas_dir / "v.txt", "-f", "concat", "-safe", "0", "-i", pecas_dir / "a.txt",
-        "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
+        "-map", "0:v", "-map", "1:a", "-fps_mode", "cfr", "-r", str(FPS), "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p",
         "-g", str(FPS), "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", *TAGS_709,
         "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", "-t", f"{total:.4f}", saida], "junção")
     shutil.rmtree(pecas_dir, ignore_errors=True)

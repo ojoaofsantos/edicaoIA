@@ -24,6 +24,8 @@ Propõe o que cortar e o que acrescentar, e só isso. O plano é uma conversa co
   python ferramentas/vozes.py bruto/NOME --palavras trabalho/NOME/palavras_bruto.json
   ```
 
+  **Bruto longo com a mesma frase repetida muitas vezes** (gravação de anúncio, tráfego pago): o Whisper sobre o bruto inteiro erra os tempos. Rode primeiro `python ferramentas/segmentar_falas.py bruto/NOME --prompt "termos do vídeo"`: ele transcreve cada fala isolada em `trabalho/NOME/falas.json`, com o volume de cada uma. Escolha a última tomada boa de cada frase a partir dali.
+
   Escolha tomadas só entre as frases marcadas APRESENTADOR e, depois de salvar o plano, confirme com `--checar trabalho/plano_NOME.json` (tem de sair tudo OK). Toda fala do videomaker (ditado, direção, "tá", "aponta pra ele") entra nos cortes.
 - **Base de João (ESTILO.md §0):** quebra de padrão a cada ~2,5 s; corte seco predominante; transições só nos pares dele; para cada frase decida **um** modo de texto — tipografia cinética (frase inteira, sem legenda) **ou** legenda (com B-roll/tela dividida/blur+elemento/câmera). Marque no plano qual é qual.
 - **Cortes rentes (§0.2):** além de cortar entre tomadas, liste as pausas internas de cada tomada (`pausas.py --min 0.15`) e corte-as deixando ~0,12 s.

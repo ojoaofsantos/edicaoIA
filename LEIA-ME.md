@@ -20,17 +20,21 @@ Se o usuário pediu para instalar este repositório, faça **exatamente** isto, 
 
 `bruto/` (vídeo original) → **transcricao** → **plano-de-edicao** (você aprova) → **edicao-no-estilo** → `final/`.
 
-Peça em linguagem natural: *"transcreva o vídeo X"*, *"monte o plano de edição"*, *"edite no estilo"*. O guia do estilo está em `estilo/ESTILO.md`; preferências novas devem ser registradas lá.
+Peça em linguagem natural: *"transcreva o vídeo X"*, *"monte o plano de edição"*, *"edite no estilo"*.
+
+**Vídeo 3D narrado (agro/drones):** narração → storyboard em PDF (você aprova) → render 3D → motion → `final/`. Peça *"faça um vídeo 3D narrado com a narração X"* (skill `video-3d-narrado`; detalhes em `ferramentas/kit-agro-3d/README.md`).
+
+Ao fim de cada vídeo, o Claude registra o que aprendeu (`contexto/COMO-REGISTRAR.md`). O guia do estilo está em `estilo/ESTILO.md`; preferências novas devem ser registradas lá.
 
 ## O que há aqui
 
 | Pasta | Conteúdo |
 |---|---|
 | `estilo/` | guia do estilo, referências de motion design, SFX, safe zones |
-| `ferramentas/` | scripts Python do fluxo, `kit-hyperframes`, `kit-animacao-3d`, `kit-video-3d` |
-| `.claude/skills/` | skills `transcricao`, `plano-de-edicao`, `edicao-no-estilo` |
+| `ferramentas/` | scripts Python do fluxo, `kit-hyperframes` (com `amostras/`), **`kit-agro-3d`** (drone e peças 3D de agro, modelo e exemplos), `kit-animacao-3d`, `kit-video-3d` |
+| `.claude/skills/` | skills `transcricao`, `plano-de-edicao`, `edicao-no-estilo`, `video-3d-narrado` |
 | `.agents/skills/` | skills da HyperFrames (ligadas em `.claude/skills` pelo instalador) |
-| `contexto/` | notas de contexto e decisões de edição |
+| `contexto/` | o registro do que se aprende: decisões, armadilhas, projetos e `COMO-REGISTRAR.md` |
 | `bruto/` `trabalho/` `final/` | seus vídeos originais, arquivos intermediários e entregas (ficam fora do Git) |
 
 ## Requisitos

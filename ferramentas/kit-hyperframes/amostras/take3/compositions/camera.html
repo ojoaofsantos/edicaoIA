@@ -1,0 +1,59 @@
+<template>
+  <!-- Câmera do apresentador. PROVISÓRIO: #cam-placeholder desenha uma pessoa estilizada.
+       Com vídeo real: troque o placeholder por
+       <video id="cam-video" class="clip" src="assets/camera.mp4" data-start="0" data-duration="10.6" muted playsinline></video>
+       (a voz já vem do <audio id="voz"> do index; se a voz for a do próprio vídeo, use data-has-audio="true" e remova o <audio>). -->
+  <style>
+    #root { position: absolute; inset: 0; }
+    #cam-janela { position: absolute; inset: 0; overflow: hidden; clip-path: inset(0px 0px 0px 0px round 0px); }
+    #cam-quadro { position: absolute; inset: 0; }
+    #cam-placeholder { position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 45% at 70% 25%, #5C4632 0%, transparent 70%),
+                  radial-gradient(ellipse 60% 40% at 15% 60%, #2E3B44 0%, transparent 70%),
+                  linear-gradient(#26211C, #121010); }
+    #cam-cabeca { position: absolute; left: 385px; top: 520px; width: 310px; height: 380px; border-radius: 48% 48% 45% 45%;
+      background: radial-gradient(ellipse at 40% 35%, #C9A184, #8E6A52 70%, #5E4436); }
+    #cam-cabelo { position: absolute; left: 372px; top: 492px; width: 336px; height: 170px; border-radius: 50% 50% 30% 30%; background: #2A1E17; }
+    #cam-corpo { position: absolute; left: 150px; top: 960px; width: 780px; height: 1100px; border-radius: 46% 46% 0 0;
+      background: linear-gradient(#2B2B30, #18181C); }
+    #cam-pescoco { position: absolute; left: 480px; top: 860px; width: 120px; height: 140px; background: #7E5C47; border-radius: 0 0 40px 40px; }
+    #cam-aviso { position: absolute; right: 70px; top: 220px; padding: 12px 22px; border-radius: 999px;
+      background: rgba(0,0,0,.55); color: #fff; font: 600 26px/1 "Inter", sans-serif; letter-spacing: .04em; }
+    #cam-rec { position: absolute; left: 70px; top: 222px; font: 700 26px/1 "Space Mono", monospace; color: #fff; opacity: .85; }
+    #cam-rec::before { content: ""; display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: #FF2E3A; margin-right: 10px; }
+  </style>
+  <div id="root" data-composition-id="camera" data-width="1080" data-height="1920">
+    <div id="cam-janela">
+      <div id="cam-quadro">
+        <div id="cam-placeholder">
+          <div id="cam-corpo"></div><div id="cam-pescoco"></div><div id="cam-cabeca"></div><div id="cam-cabelo"></div>
+        </div>
+      </div>
+      <div id="cam-rec">REC</div>
+      <div id="cam-aviso">apresentador provisório · seu vídeo entra aqui</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const t = (x, n = 1) => Estilo.em(x, n);
+    // respiração do corpo (só do placeholder)
+    tl.fromTo("#cam-placeholder", { y: 0 }, { y: -10, duration: 1.6, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+    // 0–1.2 s: tela cheia, zoom lento + punch-in em "três" (swoosh no índice)
+    Estilo.zoomLento(tl, "#cam-quadro", 0, 0.5, 1, 1.03);
+    Estilo.punch(tl, "#cam-quadro", t("três") - 0.02, 1.12, { origem: "50% 36%" });
+    // 1.2 s: vira cartão arredondado embaixo (ref 4791); o rosto é recentrado no cartão
+    const A = t("defina") - 0.12;
+    tl.to("#cam-janela", { clipPath: "inset(1150px 44px 50px 44px round 40px)", duration: 0.55, ease: "power4.inOut" }, A);
+    tl.to("#cam-quadro", { scale: 0.96, y: 800, duration: 0.55, ease: "power4.inOut", transformOrigin: "50% 36%" }, A);
+    tl.to(["#cam-rec", "#cam-aviso"], { opacity: 0, duration: 0.2 }, A);
+    // dentro do cartão: aproximação lenta, para não ficar estático
+    tl.to("#cam-quadro", { scale: 1.02, duration: 7, ease: "none" }, A + 0.6);
+    // ~8.9 s: volta para tela cheia com punch-in (fim da explicação)
+    const B = t("fontes") + 0.5;
+    tl.to("#cam-janela", { clipPath: "inset(0px 0px 0px 0px round 0px)", duration: 0.45, ease: "power4.inOut" }, B);
+    tl.to("#cam-quadro", { scale: 1.1, y: 0, duration: 0.45, ease: "power4.inOut" }, B);
+    tl.to("#cam-aviso", { opacity: 1, duration: 0.2 }, B + 0.4);
+    Estilo.zoomLento(tl, "#cam-quadro", B + 0.45, 1.2, 1.1, 1.14);
+    window.__timelines["camera"] = tl;
+  </script>
+</template>

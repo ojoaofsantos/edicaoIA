@@ -42,3 +42,14 @@ Analise a referência nova (analisar_referencias.py), acrescente ao estilo/REFER
 ```
 Leia CLAUDE.md, estilo/ESTILO.md e contexto/*.md. Diga em 5 linhas o estado atual e o que está pendente de aprovação.
 ```
+
+## 8. Vídeo 3D narrado (agro/drone)
+```
+Faça um vídeo 3D narrado (skill video-3d-narrado) com a narração bruto/<narracao> e o roteiro bruto/<roteiro.txt> [modelando a referência bruto/<ref>].
+Use as peças do kit-agro-3d; mostre o storyboard em PDF e espere meu "pode seguir". No fim, registre o vídeo em contexto/projetos.md e promova peças novas para a biblioteca.
+```
+
+## 9. Fechar o vídeo e registrar
+```
+Vídeo aprovado. Faça os registros de contexto/COMO-REGISTRAR.md: projetos.md, decisões, armadilhas, e promova para ferramentas/ o que servir para outros vídeos.
+```

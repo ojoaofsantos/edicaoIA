@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">
+{ "imports": {
+  "three": "/ferramentas/kit-video-3d/node_modules/three/build/three.module.js",
+  "three/addons/": "/ferramentas/kit-video-3d/node_modules/three/examples/jsm/"
+} }
+</script>
+</head><body><canvas id="tela"></canvas>
+<script type="module">
+try {
+  const q = new URLSearchParams(location.search);
+  const W = Number(q.get('w') || 1080), H = Number(q.get('h') || 1920);
+  const { criarPalco } = await import('./cenas.js');
+  const palco = await criarPalco(document.getElementById('tela'), W, H);
+  window.renderCena = (nome, t) => palco.pose(nome, t);
+  window.iniciar = (palavras) => palco.iniciar(palavras);
+  window.quadro = (T, q) => palco.quadro(T, q);
+  window.__pronto = true;
+} catch (e) { console.error(e.stack || e.message); window.__erro = e.stack || e.message; }
+</script>
+</body></html>

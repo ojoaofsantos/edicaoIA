@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s3-num { position: absolute; left: 140px; top: 330px; font-size: 400px; color: var(--acento); }
+    #s3-passos { position: absolute; left: 390px; top: 540px; font-size: 130px; }
+    #s3-lista { position: absolute; left: 140px; top: 850px; }
+    .s3-item { display: flex; align-items: center; gap: 26px; margin-bottom: 22px; opacity: 0; }
+    .s3-n { font: 700 34px/1 "Space Mono", monospace; color: var(--tinta-2); width: 56px; }
+    .s3-txt { font-size: 66px; }
+    #s3-graf { position: absolute; left: 660px; top: 860px; width: 300px; height: 440px; }
+    .s3-barra { position: absolute; bottom: 0; width: 56px; border-radius: 10px 10px 0 0; }
+    #s3-seta { position: absolute; left: 0; top: 0; overflow: visible; }
+    #s3-linha { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-num" class="cond">1</div>
+    <div id="s3-passos" class="serif">passos</div>
+    <div id="s3-lista">
+      <div class="s3-item" id="s3-i1"><span class="s3-n">01</span><span class="s3-txt tracejado serif">base</span></div>
+      <div class="s3-item" id="s3-i2"><span class="s3-n">02</span><span class="s3-txt tracejado serif">ferramentas</span></div>
+      <div class="s3-item" id="s3-i3"><span class="s3-n">03</span><span class="s3-txt tracejado serif">estilo</span></div>
+      <div class="s3-item" id="s3-i4"><span class="s3-n">04</span><span class="s3-txt tracejado serif">gravação</span></div>
+    </div>
+    <div id="s3-graf">
+      <div class="s3-barra" id="s3-b1" style="left:0;height:110px;background:linear-gradient(#3FC1B4,#2A9C92)"></div>
+      <div class="s3-barra" id="s3-b2" style="left:76px;height:200px;background:linear-gradient(#8B4DF0,#5B23C9)"></div>
+      <div class="s3-barra" id="s3-b3" style="left:152px;height:290px;background:linear-gradient(#F05BA0,#C73E7E)"></div>
+      <div class="s3-barra" id="s3-b4" style="left:228px;height:400px;background:linear-gradient(#FFB23E,#F2622E)"></div>
+      <svg id="s3-seta" width="300" height="440"><polyline id="s3-linha" points="28,300 104,210 180,250 256,20" fill="none" stroke="#151515" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const S = 4.9;
+    const t = (txt, n = 1) => Estilo.em(txt, n) - S;
+    Estilo.popIn(tl, "#s3-num", 0.0, { de: 0.6 });
+    Estilo.conta(tl, document.querySelector("#s3-num"), 1, 4, t("quatro") - 0.15, { dur: 0.45, fmt: (n) => String(Math.round(n)) });
+    Estilo.blurIn(tl, "#s3-passos", t("passos") - 0.1);
+    const itens = ["base", "ferramentas", "estilo", "gravação"];
+    itens.forEach((p, i) => {
+      const ti = t(p) - 0.04;
+      Estilo.slideIn(tl, `#s3-i${i + 1}`, ti, "esquerda", { dist: 80, dur: 0.4 });
+      Estilo.barras(tl, `#s3-b${i + 1}`, ti, { stagger: 0 });
+    });
+    tl.set("#s3-linha", { opacity: 1 }, t("gravação"));
+    Estilo.traca(tl, "#s3-linha", t("gravação"), { dur: 0.7 });
+    // respiro final: o número pulsa de leve
+    tl.to("#s3-num", { scale: 1.04, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, t("gravação") + 0.5);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

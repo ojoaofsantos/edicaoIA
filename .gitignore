@@ -11,5 +11,6 @@ __pycache__/
 !.claude/skills/transcricao/
 !.claude/skills/plano-de-edicao/
 !.claude/skills/edicao-no-estilo/
+!.claude/skills/video-3d-narrado/
 Thumbs.db
 desktop.ini

@@ -1,6 +1,6 @@
 # Referências (resumo)
 
-Catálogo completo: `estilo/REFERENCIAS.md`. Vídeos em `estilo/Vídeos de referencia motion design/`; análises em `trabalho/analise-referencias/<ref>/`. Usar como repertório — não copiar marcas, textos ou telas de terceiros.
+Catálogo completo: `estilo/REFERENCIAS.md`. Vídeos em `estilo/Vídeos de referencia motion design/`; análises em `trabalho/analise-referencias/<ref>/` (geradas por `python ferramentas/analisar_referencias.py`; rode em instalação nova). Usar como repertório — não copiar marcas, textos ou telas de terceiros.
 
 ## Centrais (formato B: apresentador + painel)
 - **4791** (33 s) — tela cheia ↔ cartão arredondado embaixo; painel com "Passo N" laranja + título; números grandes; mini-UI; legenda que acende; CTA com caixa de comentário.
@@ -26,4 +26,4 @@ Catálogo completo: `estilo/REFERENCIAS.md`. Vídeos em `estilo/Vídeos de refer
 Todas 9:16; loudness mediano ≈ −14,5 LUFS (faixa −10 a −26); nos de motion a cena se transforma sem cortar; nos de apresentador, plano de 3–5 s com painel mudando por dentro.
 
 ## Peças prontas
-`ferramentas/kit-hyperframes/` (`estilo.css`, `estilo.js`: blurIn, slideUp, popIn, slideIn, letras, conta, traca, barras, punch, zoomLento, frase, sai, legendas). Amostras: `final/amostras/take1..3`. Referência aprovada: `final/IMG_1867_Comenta_DRONE_v2.mp4`.
+`ferramentas/kit-hyperframes/` (`estilo.css`, `estilo.js`: blurIn, slideUp, popIn, slideIn, letras, conta, traca, barras, punch, zoomLento, frase, sai, legendas). Amostras: `ferramentas/kit-hyperframes/amostras/take1..3` (take1 claro, take2 noite, take3 apresentador+painel; feitas antes da correção de fonte — o `novo_projeto.py` atual já embute o CSS). Referência aprovada: `final/IMG_1867_Comenta_DRONE_v2.mp4`.

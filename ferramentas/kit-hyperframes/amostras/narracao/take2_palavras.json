@@ -1,0 +1,121 @@
+[
+ {
+  "text": "Antes,",
+  "start": 0.0,
+  "end": 0.48,
+  "prob": 0.94,
+  "id": "w0"
+ },
+ {
+  "text": "eram",
+  "start": 0.84,
+  "end": 1.08,
+  "prob": 0.96,
+  "id": "w1"
+ },
+ {
+  "text": "horas",
+  "start": 1.08,
+  "end": 1.4,
+  "prob": 0.98,
+  "id": "w2"
+ },
+ {
+  "text": "presas",
+  "start": 1.4,
+  "end": 1.96,
+  "prob": 0.99,
+  "id": "w3"
+ },
+ {
+  "text": "na",
+  "start": 1.96,
+  "end": 2.18,
+  "prob": 0.99,
+  "id": "w4"
+ },
+ {
+  "text": "timeline.",
+  "start": 2.18,
+  "end": 2.78,
+  "prob": 0.8,
+  "id": "w5"
+ },
+ {
+  "text": "Agora,",
+  "start": 3.62,
+  "end": 4.18,
+  "prob": 0.99,
+  "id": "w6"
+ },
+ {
+  "text": "você",
+  "start": 4.56,
+  "end": 4.82,
+  "prob": 0.99,
+  "id": "w7"
+ },
+ {
+  "text": "grava,",
+  "start": 4.82,
+  "end": 5.36,
+  "prob": 0.99,
+  "id": "w8"
+ },
+ {
+  "text": "e",
+  "start": 5.66,
+  "end": 5.72,
+  "prob": 0.99,
+  "id": "w9"
+ },
+ {
+  "text": "a",
+  "start": 5.72,
+  "end": 5.8,
+  "prob": 1.0,
+  "id": "w10"
+ },
+ {
+  "text": "edição",
+  "start": 5.8,
+  "end": 6.22,
+  "prob": 1.0,
+  "id": "w11"
+ },
+ {
+  "text": "fica",
+  "start": 6.22,
+  "end": 6.56,
+  "prob": 1.0,
+  "id": "w12"
+ },
+ {
+  "text": "pronta",
+  "start": 6.56,
+  "end": 7.1,
+  "prob": 1.0,
+  "id": "w13"
+ },
+ {
+  "text": "no",
+  "start": 7.1,
+  "end": 7.3,
+  "prob": 0.99,
+  "id": "w14"
+ },
+ {
+  "text": "mesmo",
+  "start": 7.3,
+  "end": 7.58,
+  "prob": 1.0,
+  "id": "w15"
+ },
+ {
+  "text": "dia.",
+  "start": 7.58,
+  "end": 8.02,
+  "prob": 1.0,
+  "id": "w16"
+ }
+]

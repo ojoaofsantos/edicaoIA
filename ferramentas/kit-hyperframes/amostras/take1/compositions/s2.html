@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s2-texto { position: absolute; left: 140px; top: 470px; width: 800px; }
+    #s2-l1 { font-size: 92px; color: var(--tinta-2); }
+    #s2-l2 { font-size: 150px; margin-top: 6px; }
+    #s2-l3 { font-size: 120px; color: var(--acento); text-align: right; margin-top: -10px; }
+    #s2-chat { position: absolute; left: 140px; top: 1040px; width: 800px; padding: 44px 52px; }
+    #s2-so { font-size: 60px; color: var(--tinta-2); }
+    #s2-conv { font-size: 96px; color: var(--tinta); margin-top: 4px; }
+    .s2-ponto { display: inline-block; width: 22px; height: 22px; border-radius: 50%; background: var(--acento); margin-right: 14px; }
+    #s2-pontos { position: absolute; right: 60px; top: 56px; }
+    #s2-cursor { position: absolute; left: 820px; top: 1250px; width: 64px; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-texto">
+      <div id="s2-l1" class="serif">editar</div>
+      <div id="s2-l2" class="heavy"><span class="mascara"><span id="s2-um" class="palavra">UM</span></span> <span class="mascara"><span id="s2-video" class="palavra">VÍDEO</span></span></div>
+      <div id="s2-l3" class="serif-b"><span id="s2-inteiro" class="palavra">inteiro</span></div>
+    </div>
+    <div id="s2-chat" class="cartao">
+      <div id="s2-pontos"><span class="s2-ponto"></span><span class="s2-ponto"></span><span class="s2-ponto"></span></div>
+      <div id="s2-so" class="serif">só</div>
+      <div id="s2-conv" class="heavy">conversando</div>
+    </div>
+    <svg id="s2-cursor" viewBox="0 0 24 24"><path d="M3 2l7 19 2.5-7.5L20 11z" fill="#151515" stroke="#fff" stroke-width="1.2" /></svg>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const S = 1.4; // início da cena no vídeo
+    const t = (txt, n = 1) => Estilo.em(txt, n) - S;
+    Estilo.blurIn(tl, "#s2-l1", 0.0, { blur: 12 });                 // "editar" (já falado no corte)
+    Estilo.slideUp(tl, ["#s2-um", "#s2-video"], t("um") - 0.05);   // UM VÍDEO
+    Estilo.blurIn(tl, "#s2-inteiro", t("inteiro") - 0.05, { y: 40 });
+    Estilo.slideIn(tl, "#s2-chat", t("só") - 0.15, "baixo", { dist: 160 });
+    Estilo.blurIn(tl, "#s2-so", t("só"));
+    Estilo.letras(tl, document.querySelector("#s2-conv"), t("conversando"), { stagger: 0.04 });
+    tl.fromTo(".s2-ponto", { y: 0 }, { y: -12, duration: 0.18, ease: "sine.inOut", stagger: 0.09, yoyo: true, repeat: 3 }, t("só"));
+    tl.fromTo("#s2-cursor", { x: 120, y: 160, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }, t("conversando") + 0.2);
+    tl.to("#s2-cursor", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, t("conversando") + 0.85);
+    // saída lateral (whoosh em 4.7 s)
+    tl.to(["#s2-texto", "#s2-chat", "#s2-cursor"], { x: -1100, duration: 0.35, ease: "power3.in", stagger: 0.04 }, 3.15);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

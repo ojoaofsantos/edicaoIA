@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!-- estilo.css embutido: o render da HyperFrames só carrega fontes citadas no próprio HTML -->
+    <style id="estilo-kit">
+/* ==========================================================================
+   Estilo de edição — tokens e peças visuais (derivados de estilo/ESTILO.md)
+   Quadro 1080×1920. Fontes: só as embutidas no HyperFrames (Inter, Playfair
+   Display, Archivo Black, League Gothic, Space Mono, Montserrat).
+   Troque o "visual" pondo a classe no <body>: look-claro | look-noite | look-estudio | look-papel
+   ========================================================================== */
+
+:root {
+  /* tipografia */
+  /* ATENÇÃO: o render da HyperFrames só encontra fontes escritas pelo NOME na regra CSS.
+     As variáveis abaixo são só referência — nas classes e cenas escreva font-family literal
+     (ex.: font-family: "Archivo Black"), nunca var(--f-heavy). */
+  --f-sans: "Inter", sans-serif;          /* informação, legendas, UI */
+  --f-serif: "Playfair Display", serif;   /* contraste editorial (itálico) */
+  --f-heavy: "Archivo Black", sans-serif; /* palavra-impacto */
+  --f-cond: "League Gothic", sans-serif;  /* manchete condensada / números enormes */
+  --f-mono: "Space Mono", monospace;      /* HUD, rótulos técnicos */
+
+  /* escala (px a 1080×1920) */
+  --t-mega: 240px;  /* número protagonista */
+  --t-hero: 150px;  /* palavra-impacto */
+  --t-h1: 104px;    /* título */
+  --t-h2: 72px;     /* frase de apoio */
+  --t-leg: 66px;    /* legenda falada */
+  --t-body: 44px;
+  --t-kicker: 34px; /* "Passo 1", rótulos */
+  --t-micro: 26px;  /* notas, "ilustrativo" (mínimo legível) */
+
+  /* zonas seguras 9:16 (UI das plataformas) */
+  --safe-top: 170px;
+  --safe-bottom: 1330px; /* texto importante acima desta linha */
+  --safe-x: 130px; /* TikTok corta mais nas laterais */
+
+  /* movimento (referência para o GSAP; ver estilo.js) */
+  --raio: 36px;
+
+  /* acentos fixos com significado */
+  --positivo: #2BE36A;
+  --negativo: #FF2E3A;
+  --destaque: #FF5A1F;  /* laranja dos "Passo N" */
+  --roxo: #6B1FE0;
+  --amarelo: #FFC21A;
+}
+
+/* ---------- visuais (escolha um por vídeo; pode alternar por cena) ---------- */
+.look-claro {   /* editorial claro com grade — refs 2726, 2785, 2767 */
+  --fundo: #ECEBE8; --tinta: #151515; --tinta-2: #66666B; --acento: var(--roxo);
+  --grade: rgba(0, 0, 0, 0.055); --cartao: #FFFFFF; --sombra: 0 30px 60px rgba(0, 0, 0, 0.12);
+}
+.look-noite {   /* escuro luminoso com brilho — refs 2751, 2759, 2779, 2789 */
+  --fundo: #07070A; --tinta: #F4F4F6; --tinta-2: #9C9CA8; --acento: #8B3DFF;
+  --grade: rgba(255, 255, 255, 0.05); --cartao: #121218; --sombra: 0 0 80px rgba(139, 61, 255, 0.35);
+}
+.look-estudio { /* apresentador + painel escuro — refs 4791, 2520 */
+  --fundo: #0D0D0F; --tinta: #F2F2F2; --tinta-2: #9A9AA2; --acento: var(--destaque);
+  --grade: rgba(255, 255, 255, 0.04); --cartao: #18181C; --sombra: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+.look-papel {   /* papel quente quadriculado — ref 7048 */
+  --fundo: #EBE4D6; --tinta: #1C1A17; --tinta-2: #6B6458; --acento: #D8542C;
+  --grade: rgba(60, 40, 10, 0.07); --cartao: #FBF8F2; --sombra: 0 20px 50px rgba(60, 40, 10, 0.15);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fundo, #000); }
+body { font-family: "Inter", sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+
+/* ---------- fundos ---------- */
+.fundo { position: absolute; inset: 0; background: var(--fundo); }
+.grade {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--grade) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grade) 2px, transparent 2px);
+  background-size: 72px 72px;
+}
+.brilho {        /* luz radial colorida (look-noite) */
+  position: absolute; width: 1400px; height: 1400px; border-radius: 50%;
+  left: -160px; top: -300px;
+  background: radial-gradient(closest-side, var(--cor, var(--acento)) 0%, transparent 70%);
+  opacity: 0.55;
+}
+.vinheta { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0,0,0,.55) 100%); }
+
+/* ---------- tipografia ---------- */
+.kicker { font: 600 var(--t-kicker)/1 "Inter", sans-serif; color: var(--acento); letter-spacing: 0.02em; }
+.rotulo { font: 700 var(--t-micro)/1 "Inter", sans-serif; text-transform: uppercase; letter-spacing: 0.28em; color: var(--tinta-2); }
+.titulo { font: 700 var(--t-h1)/0.98 "Inter", sans-serif; letter-spacing: -0.035em; }
+.serif { font-family: "Playfair Display", serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em; }
+.serif-b { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; letter-spacing: -0.02em; }
+.heavy { font-family: "Archivo Black", sans-serif; letter-spacing: -0.03em; line-height: 0.92; }
+.cond { font-family: "League Gothic", sans-serif; letter-spacing: 0.005em; line-height: 0.9; text-transform: uppercase; }
+.mono { font-family: "Space Mono", monospace; }
+.cinza { color: var(--tinta-2); }
+.acento { color: var(--acento); }
+.neon { text-shadow: 0 0 18px currentColor, 0 0 48px currentColor; }
+.palavra { display: inline-block; will-change: transform, opacity, filter; }
+.mascara { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.06em 0.02em; }
+
+/* ---------- peças ---------- */
+.pilula {   /* "Você sabia?" — ref 2726 */
+  display: inline-block; padding: 34px 54px 40px; border-radius: 48px;
+  background: var(--acento); color: #fff; font: 800 112px/0.95 "Inter", sans-serif; letter-spacing: -0.04em;
+}
+.cartao { background: var(--cartao); border-radius: var(--raio); box-shadow: var(--sombra); }
+.vidro {
+  background: rgba(255, 255, 255, 0.06); border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--raio); backdrop-filter: blur(18px);
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 16px; padding: 18px 30px; border-radius: 999px;
+  font: 600 var(--t-body)/1 "Inter", sans-serif; background: var(--cartao); color: var(--tinta);
+}
+.tracejado { border: 3px dashed var(--tinta-2); padding: 10px 28px; display: inline-block; }
+.ilustrativo { font: 500 var(--t-micro)/1 "Inter", sans-serif; color: var(--tinta-2); }
+.ilustrativo::before { content: "● "; color: var(--acento); }
+
+/* ---------- apresentador ---------- */
+.apresentador {             /* vídeo em tela cheia */
+  position: absolute; inset: 0; overflow: hidden;
+}
+.apresentador video, .apresentador .placeholder { width: 100%; height: 100%; object-fit: cover; }
+.cartao-camera {            /* tela dividida: câmera embaixo — refs 4791, 2520 */
+  position: absolute; left: 44px; top: 1150px; width: 992px; height: 720px;
+  border-radius: 40px; overflow: hidden; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.cartao-camera video, .cartao-camera .placeholder { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- legendas (palavra a palavra) ---------- */
+.legendas { position: absolute; left: 0; width: 1080px; text-align: center; overflow: visible; }
+.leg-grupo { position: absolute; left: 0; width: 1080px; text-align: center; opacity: 0; padding: 0 var(--safe-x); }
+.leg-p {
+  display: inline-block; margin: 0 0.12em; font: 800 var(--t-leg)/1.08 "Inter", sans-serif; letter-spacing: -0.02em;
+  color: rgba(255, 255, 255, 0.34);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
+}
+.leg-p.on { color: #fff; }
+.leg-p.forte { color: var(--amarelo); }
+.leg-claro .leg-p { color: rgba(21, 21, 21, 0.28); text-shadow: none; }
+.leg-claro .leg-p.on { color: #151515; }
+
+    </style>
+    <script src="assets/palavras.js"></script>
+    <script src="assets/estilo.js"></script>
+  </head>
+  <body class="look-estudio">
+    <!-- Take 3 · Apresentador + painel (refs 4791, 2520, 7048).
+         Camadas (z): fundo < painel < câmera < legendas.
+         Linha do tempo da câmera: tela cheia 0–1.2 s → cartão embaixo 1.2–8.9 s → tela cheia com punch-in. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="10.6" data-width="1080" data-height="1920">
+      <div class="fundo"></div>
+
+      <div id="painel" data-composition-id="painel" data-composition-src="compositions/painel.html" data-start="0" data-duration="10.6"
+        data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="camera" data-composition-id="camera" data-composition-src="compositions/camera.html" data-start="0" data-duration="10.6"
+        data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="legendas" data-composition-id="legendas" data-composition-src="compositions/legendas.html" data-start="0" data-duration="10.6"
+        data-track-index="3" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index:3"></div>
+
+      <audio id="voz" class="clip" src="assets/voz.wav" data-start="0" data-duration="10.6" data-track-index="9" data-volume="1"></audio>
+      <audio id="fx-sw" class="clip" src="assets/sfx/swoosh.wav" data-start="0.5" data-duration="0.25" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="fx-wh1" class="clip" src="assets/sfx/whoosh.wav" data-start="1.05" data-duration="0.45" data-track-index="7" data-volume="0.4"></audio>
+      <audio id="fx-wh2" class="clip" src="assets/sfx/whoosh.wav" data-start="4.5" data-duration="0.45" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="fx-p1" class="clip" src="assets/sfx/pop.wav" data-start="6.76" data-duration="0.12" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="fx-p2" class="clip" src="assets/sfx/pop.wav" data-start="7.72" data-duration="0.12" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="fx-p3" class="clip" src="assets/sfx/pop.wav" data-start="8.44" data-duration="0.12" data-track-index="8" data-volume="0.35"></audio>
+      <audio id="fx-sw2" class="clip" src="assets/sfx/swoosh.wav" data-start="8.95" data-duration="0.25" data-track-index="7" data-volume="0.35"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
